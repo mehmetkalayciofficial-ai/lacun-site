@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LACUN — Lahmacun & Kahve</title>
+  <meta name="description" content="LACUN — Geleneksel Türk lahmacununu modern kahve kültürüyle buluşturan franchise markası.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23C8502D'>L</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" as="style">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lacun: {
+              bg: '#0C0804',
+              surface: '#120E08',
+              card: '#1A1410',
+              ember: '#C8502D',
+              fire: '#E8680A',
+              copper: '#B87333',
+              gold: '#D4A03C',
+              cream: '#F5EEE0',
+              muted: '#9A8B7A',
+              dim: '#6B5D4F',
+            }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            body: ['EB Garamond', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'EB Garamond',serif;background:#0C0804;color:#F5EEE0;overflow-x:hidden}
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:#0C0804}
+    ::-webkit-scrollbar-thumb{background:#C8502D;border-radius:3px}
+
+    /* ---- HERO ---- */
+    .hero-section{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .hero-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(200,80,45,.12) 0%,transparent 55%),radial-gradient(ellipse at 20% 30%,rgba(184,115,51,.06) 0%,transparent 50%),radial-gradient(ellipse at 80% 10%,rgba(200,80,45,.04) 0%,transparent 40%);z-index:1}
+    .hero-section::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,#0C0804 100%);z-index:2}
+    #heroCanvas{position:absolute;inset:0;z-index:0;pointer-events:none}
+
+    /* ---- ORNAMENT DIVIDER ---- */
+    .ornament{display:flex;align-items:center;justify-content:center;gap:12px}
+    .ornament::before,.ornament::after{content:'';width:54px;height:1px;background:linear-gradient(90deg,transparent,#C8502D,transparent)}
+    .ornament .diamond{width:8px;height:8px;background:#C8502D;transform:rotate(45deg);opacity:.7}
+
+    /* ---- SECTION LABEL ---- */
+    .sec-label{font-family:'Cinzel',serif;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#C8502D}
+
+    /* ---- REVEAL ---- */
+    .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+    .rv.in{opacity:1;transform:translateY(0)}
+    .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+    /* ---- GLOW BUTTON ---- */
+    .btn-fire{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;background:linear-gradient(135deg,#A13A20,#C8502D,#D4682A);color:#F5EEE0;font-family:'Cinzel',serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;border:none;border-radius:6px;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease;box-shadow:0 4px 20px rgba(200,80,45,.3),inset 0 1px 0 rgba(255,255,255,.08)}
+    .btn-fire:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(200,80,45,.45),inset 0 1px 0 rgba(255,255,255,.1)}
+    .btn-fire:active{transform:translateY(0)}
+    .btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;background:transparent;color:#C8502D;font-family:'Cinzel',serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;border:1px solid rgba(200,80,45,.4);border-radius:6px;cursor:pointer;transition:all .3s ease}
+    .btn-ghost:hover{background:rgba(200,80,45,.1);border-color:#C8502D;transform:translateY(-2px)}
+    @media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.ticker{animation:none}.hero-appear,.hero-appear-d1,.hero-appear-d2,.hero-appear-d3,.hero-appear-d4{animation:none;opacity:1;transform:none}}
+
+    /* ---- CARDS ---- */
+    .m-card{background:#120E08;border:1px solid rgba(200,80,45,.08);border-radius:14px;overflow:hidden;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s ease,border-color .3s ease}
+    .m-card:hover{transform:translateY(-7px);box-shadow:0 20px 50px rgba(200,80,45,.1),0 8px 20px rgba(0,0,0,.4);border-color:rgba(200,80,45,.2)}
+    .m-card .m-img{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+    .m-card:hover .m-img{transform:scale(1.08)}
+    .stat-card{background:linear-gradient(135deg,#1A1410,#120E08);border:1px solid rgba(200,80,45,.1);border-radius:16px;transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .3s ease}
+    .stat-card:hover{transform:translateY(-5px);border-color:rgba(200,80,45,.25)}
+    .f-card{background:#120E08;border:1px solid rgba(200,80,45,.08);border-radius:14px;transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .3s ease}
+    .f-card:hover{transform:translateY(-4px);border-color:rgba(200,80,45,.2)}
+
+    /* ---- NAV ---- */
+    .nav-link{position:relative;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:#9A8B7A;transition:color .3s ease}
+    .nav-link::after{content:'';position:absolute;bottom:-4px;left:50%;width:0;height:1px;background:#C8502D;transition:width .3s cubic-bezier(.16,1,.3,1),left .3s cubic-bezier(.16,1,.3,1)}
+    .nav-link:hover::after,.nav-link.active::after{width:100%;left:0}
+    .nav-link:hover{color:#F5EEE0}
+
+    /* ---- TABS ---- */
+    .tab-btn{font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:10px 28px;border:1px solid rgba(200,80,45,.2);border-radius:6px;background:transparent;color:#9A8B7A;cursor:pointer;transition:all .3s ease}
+    .tab-btn.active-tab{background:linear-gradient(135deg,#A13A20,#C8502D);border-color:#C8502D;color:#F5EEE0}
+    .tab-btn:hover:not(.active-tab){border-color:rgba(200,80,45,.4);color:#F5EEE0}
+
+    /* ---- FORM ---- */
+    .form-input{background:rgba(18,14,8,.8);border:1px solid rgba(200,80,45,.12);border-radius:8px;padding:14px 18px;font-family:'EB Garamond',serif;font-size:16px;color:#F5EEE0;width:100%;transition:border-color .3s ease,box-shadow .3s ease}
+    .form-input:focus{border-color:#C8502D;box-shadow:0 0 0 3px rgba(200,80,45,.1);outline:none}
+    .form-input::placeholder{color:#6B5D4F;font-style:italic}
+
+    /* ---- TICKER ---- */
+    .ticker-wrap{overflow:hidden;white-space:nowrap;border-top:1px solid rgba(200,80,45,.15);border-bottom:1px solid rgba(200,80,45,.15);padding:18px 0;background:#0C0804}
+    .ticker{display:inline-flex;animation:ticker 30s linear infinite}
+    .ticker:hover{animation-play-state:paused}
+    @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    .ticker span{font-family:'Cinzel',serif;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#6B5D4F;padding:0 40px}
+    .ticker span .ember-dot{display:inline-block;width:5px;height:5px;background:#C8502D;border-radius:50%;margin:0 16px;vertical-align:middle;box-shadow:0 0 8px rgba(200,80,45,.4)}
+
+    /* ---- MOBILE MENU ---- */
+    .mobile-menu{position:fixed;inset:0;background:rgba(12,8,4,.98);backdrop-filter:blur(20px);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .3s ease}
+    .mobile-menu.closed{transform:translateX(100%);opacity:0;pointer-events:none}
+    .mobile-menu.open{transform:translateX(0);opacity:1;pointer-events:all}
+
+    /* ---- KILIM PATTERN ---- */
+    .kilim-bg{background-image:url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 10 L70 20 L60 30 L50 20Z' fill='%23C8502D' opacity='.04'/%3E%3Cpath d='M20 50 L30 60 L20 70 L10 60Z' fill='%23C8502D' opacity='.03'/%3E%3Cpath d='M100 50 L110 60 L100 70 L90 60Z' fill='%23C8502D' opacity='.03'/%3E%3Cpath d='M60 90 L70 100 L60 110 L50 100Z' fill='%23C8502D' opacity='.04'/%3E%3C/svg%3E")}
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes glow-pulse{0%,100%{box-shadow:0 0 20px rgba(200,80,45,.2)}50%{box-shadow:0 0 40px rgba(200,80,45,.4)}}
+    @keyframes appear{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .hero-appear{animation:appear .8s cubic-bezier(.16,1,.3,1) forwards}
+    .hero-appear-d1{animation:appear .8s cubic-bezier(.16,1,.3,1) .15s both}
+    .hero-appear-d2{animation:appear .8s cubic-bezier(.16,1,.3,1) .3s both}
+    .hero-appear-d3{animation:appear .8s cubic-bezier(.16,1,.3,1) .5s both}
+    .hero-appear-d4{animation:appear .8s cubic-bezier(.16,1,.3,1) .7s both}
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" style="padding:22px 0;">
+    <div class="max-w-[1320px] mx-auto px-6 lg:px-11 flex items-center justify-between">
+      <a href="#anasayfa" class="font-display text-xl lg:text-2xl font-bold text-lacun-cream tracking-[4px]" style="text-shadow:0 0 20px rgba(200,80,45,.2);">LACUN</a>
+      <div class="hidden lg:flex items-center gap-10">
+        <a href="#anasayfa" class="nav-link">Ana Sayfa</a>
+        <a href="#hakkimizda" class="nav-link">Hakkımızda</a>
+        <a href="#menu" class="nav-link">Menü</a>
+        <a href="#franchise" class="nav-link">Franchise</a>
+        <a href="#iletisim" class="nav-link">İletişim</a>
+      </div>
+      <a href="#franchise" class="hidden lg:inline-flex btn-fire !py-3 !px-6 !text-[10px]">Franchise</a>
+      <button id="mobileToggle" class="lg:hidden p-2" aria-label="Menü">
+        <span class="block w-6 h-0.5 bg-lacun-cream mb-1.5 transition-transform duration-300 origin-center" id="bar1"></span>
+        <span class="block w-6 h-0.5 bg-lacun-cream mb-1.5 transition-opacity duration-300" id="bar2"></span>
+        <span class="block w-6 h-0.5 bg-lacun-cream transition-transform duration-300 origin-center" id="bar3"></span>
+      </button>
+    </div>
+    <div id="mobileMenu" class="mobile-menu closed lg:hidden">
+      <a href="#anasayfa" class="mobile-link font-display text-2xl text-lacun-cream/80 tracking-[3px] uppercase hover:text-lacun-ember transition-colors">Ana Sayfa</a>
+      <a href="#hakkimizda" class="mobile-link font-display text-2xl text-lacun-cream/80 tracking-[3px] uppercase hover:text-lacun-ember transition-colors">Hakkımızda</a>
+      <a href="#menu" class="mobile-link font-display text-2xl text-lacun-cream/80 tracking-[3px] uppercase hover:text-lacun-ember transition-colors">Menü</a>
+      <a href="#franchise" class="mobile-link font-display text-2xl text-lacun-cream/80 tracking-[3px] uppercase hover:text-lacun-ember transition-colors">Franchise</a>
+      <a href="#iletisim" class="mobile-link font-display text-2xl text-lacun-cream/80 tracking-[3px] uppercase hover:text-lacun-ember transition-colors">İletişim</a>
+      <a href="#franchise" class="btn-fire mt-4">Başvuru</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="anasayfa" class="hero-section">
+    <canvas id="heroCanvas"></canvas>
+    <div class="relative z-10 text-center max-w-4xl mx-auto px-6">
+      <div class="ornament hero-appear mb-8">
+        <div class="diamond"></div>
+      </div>
+      <p class="sec-label hero-appear-d1 mb-6">Est. 2017 — Gaziantep</p>
+      <h1 class="font-display font-bold text-lacun-cream leading-[1.1] hero-appear-d2 mb-6" style="font-size:clamp(2.4rem,6vw,4.6rem);text-shadow:0 2px 6px rgba(0,0,0,1),0 4px 28px rgba(0,0,0,.95);">
+        Lezzet, <span class="text-lacun-ember" style="text-shadow:0 0 30px rgba(200,80,45,.5);">Gelenekle</span><br>Buluşuyor
+      </h1>
+      <p class="font-body text-lg lg:text-xl text-lacun-muted max-w-xl mx-auto hero-appear-d3 mb-10" style="line-height:1.8;">
+        Geleneksel Türk lahmacununu modern kahve kültürüyle harmanlıyoruz. Her lokmada gelenek, her yudumda tutku.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 hero-appear-d4">
+        <a href="#menu" class="btn-fire">Menüyü Keşfet</a>
+        <a href="#hakkimizda" class="btn-ghost">Hikayemiz</a>
+      </div>
+    </div>
+    <!-- Scroll hint -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 hero-appear-d4">
+      <span class="font-display text-[9px] tracking-[4px] uppercase text-lacun-dim">Keşfet</span>
+      <div class="w-[1px] h-10 bg-gradient-to-b from-lacun-ember to-transparent" style="animation:glow-pulse 2.2s ease-in-out infinite;"></div>
+    </div>
+  </section>
+
+  <!-- ===== TICKER ===== -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>Lahmacun<i class="ember-dot"></i></span><span>Türk Kahvesi<i class="ember-dot"></i></span><span>Gaziantep<i class="ember-dot"></i></span><span>Gelenek<i class="ember-dot"></i></span><span>Lezzet<i class="ember-dot"></i></span><span>Franchise<i class="ember-dot"></i></span><span>Kalite<i class="ember-dot"></i></span><span>Tutku<i class="ember-dot"></i></span>
+      <span>Lahmacun<i class="ember-dot"></i></span><span>Türk Kahvesi<i class="ember-dot"></i></span><span>Gaziantep<i class="ember-dot"></i></span><span>Gelenek<i class="ember-dot"></i></span><span>Lezzet<i class="ember-dot"></i></span><span>Franchise<i class="ember-dot"></i></span><span>Kalite<i class="ember-dot"></i></span><span>Tutku<i class="ember-dot"></i></span>
+    </div>
+  </div>
+
+  <!-- ===== HAKKIMIZDA ===== -->
+  <section id="hakkimizda" class="relative py-28 lg:py-36 kilim-bg">
+    <div class="max-w-[1320px] mx-auto px-6 lg:px-11">
+      <div class="text-center mb-20 rv">
+        <p class="sec-label mb-4">Hikayemiz</p>
+        <h2 class="font-display text-3xl lg:text-5xl font-bold text-lacun-cream" style="font-size:clamp(1.9rem,4.8vw,3.4rem);">Hakkımızda</h2>
+        <div class="ornament mt-6"><div class="diamond"></div></div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="rv relative">
+          <div class="rounded-2xl overflow-hidden" style="border:1px solid rgba(200,80,45,.15);">
+            <img src="https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Geleneksel fırında lahmacun pişirme" class="w-full aspect-[4/3] object-cover" loading="lazy" decoding="async" width="800" height="600">
+          </div>
+          <!-- Corner ornaments -->
+          <div class="absolute -top-3 -left-3 w-12 h-12 border-t border-l border-lacun-ember/40"></div>
+          <div class="absolute -bottom-3 -right-3 w-12 h-12 border-b border-r border-lacun-ember/40"></div>
+        </div>
+        <div class="rv d2">
+          <h3 class="font-display text-2xl lg:text-3xl font-bold text-lacun-cream leading-tight mb-6">Geleneksel Lezzeti Modern Dokunuşla Yeniden Yorumluyoruz</h3>
+          <p class="font-body text-lg text-lacun-muted mb-5" style="line-height:1.8;">LACUN, 2017 yılında Gaziantep'te doğdu. Amacımız basitti: nesiller boyu aktarılan lahmacun ustalığını, üçüncü dalga kahve kültürüyle buluşturmak.</p>
+          <p class="font-body text-lg text-lacun-muted mb-8" style="line-height:1.8;">Bugün birçok şehirde şubelerimizle Türkiye'nin en hızlı büyüyen gastronomi markalarından biriyiz. Başarımızın sırrı: kaliteden asla ödün vermemek.</p>
+          <div class="flex gap-10 pt-8" style="border-top:1px solid rgba(200,80,45,.15);">
+            <div><div class="font-display text-3xl font-bold text-lacun-ember">-</div><div class="font-body text-sm text-lacun-dim mt-1">Şube</div></div>
+            <div><div class="font-display text-3xl font-bold text-lacun-ember">-</div><div class="font-body text-sm text-lacun-dim mt-1">Şehir</div></div>
+            <div><div class="font-display text-3xl font-bold text-lacun-ember">-</div><div class="font-body text-sm text-lacun-dim mt-1">Yıl Tecrübe</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENÜ ===== -->
+  <section id="menu" class="relative py-28 lg:py-36" style="background:#0A0704;">
+    <div class="max-w-[1320px] mx-auto px-6 lg:px-11">
+      <div class="text-center mb-16 rv">
+        <p class="sec-label mb-4">Lezzetlerimiz</p>
+        <h2 class="font-display text-3xl lg:text-5xl font-bold text-lacun-cream" style="font-size:clamp(1.9rem,4.8vw,3.4rem);">Menümüz</h2>
+        <div class="ornament mt-6"><div class="diamond"></div></div>
+      </div>
+      <div class="flex justify-center gap-4 mb-14 rv">
+        <button onclick="switchTab('lahmacun')" id="tab-lahmacun" class="tab-btn active-tab">Lahmacunlar</button>
+        <button onclick="switchTab('kahve')" id="tab-kahve" class="tab-btn">Kahveler</button>
+      </div>
+
+      <div id="menu-lahmacun" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="m-card rv"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/7545570/pexels-photo-7545570.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Klasik Lahmacun" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Klasik Lahmacun</h3><p class="font-body text-sm text-lacun-dim mt-2">İnce hamur, özel baharatlı kıyma harcı, maydanoz ve limon</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv d1"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/15793852/pexels-photo-15793852.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Kaşarlı Lahmacun" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Kaşarlı Lahmacun</h3><p class="font-body text-sm text-lacun-dim mt-2">Bol kaşar peyniri ile gratine edilmiş klasik</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv d2"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/6646069/pexels-photo-6646069.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Kuşbaşılı Lahmacun" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Kuşbaşılı Lahmacun</h3><p class="font-body text-sm text-lacun-dim mt-2">Yumuşacık kuşbaşı et parçaları ile özel tarif</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv d3"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/5638527/pexels-photo-5638527.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Antep Fıstıklı" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Antep Fıstıklı</h3><p class="font-body text-sm text-lacun-dim mt-2">Gaziantep fıstığı ile taçlandırılmış gurme</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/8697541/pexels-photo-8697541.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sucuklu Lahmacun" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Sucuklu</h3><p class="font-body text-sm text-lacun-dim mt-2">Baharatlı sucuk dilimleri ile lezzet şöleni</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv d1"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/7545572/pexels-photo-7545572.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Karışık Lahmacun" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Karışık</h3><p class="font-body text-sm text-lacun-dim mt-2">Kıyma, kuşbaşı ve kaşarın birleşimi</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv d2"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/10922732/pexels-photo-10922732.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Acılı Lahmacun" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Acılı</h3><p class="font-body text-sm text-lacun-dim mt-2">İsot ve pul biber ile cesurlar için tarif</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv d3"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/5638268/pexels-photo-5638268.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Mantarlı Lahmacun" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Mantarlı</h3><p class="font-body text-sm text-lacun-dim mt-2">Taze mantar ve özel otlar ile hafif lezzet</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+      </div>
+
+      <div id="menu-kahve" class="hidden grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="m-card rv"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/2074122/pexels-photo-2074122.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Türk Kahvesi" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Türk Kahvesi</h3><p class="font-body text-sm text-lacun-dim mt-2">Bakır cezvede pişirilen köpüklü kahve</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv d1"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Espresso" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Espresso</h3><p class="font-body text-sm text-lacun-dim mt-2">Yoğun ve kremamsı tek atımlık kahve</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv d2"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Cappuccino" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Cappuccino</h3><p class="font-body text-sm text-lacun-dim mt-2">Espresso, buharlanmış süt ve köpük</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv d3"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/350478/pexels-photo-350478.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Caffe Latte" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Caffe Latte</h3><p class="font-body text-sm text-lacun-dim mt-2">Bol süt ile yumuşatılmış espresso</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/1727123/pexels-photo-1727123.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Mocha" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Mocha</h3><p class="font-body text-sm text-lacun-dim mt-2">Espresso, çikolata ve buharlanmış süt</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv d1"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/2396220/pexels-photo-2396220.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Flat White" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Flat White</h3><p class="font-body text-sm text-lacun-dim mt-2">Çifte ristretto üzerine mikro köpüklü süt</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv d2"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/2615323/pexels-photo-2615323.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Cold Brew" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Cold Brew</h3><p class="font-body text-sm text-lacun-dim mt-2">18 saat soğuk demleme, aromatik</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv d3"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/585750/pexels-photo-585750.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Filtre Kahve" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Filtre Kahve</h3><p class="font-body text-sm text-lacun-dim mt-2">V60 yöntemi ile tek origin çekirdek</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/1233528/pexels-photo-1233528.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Menengiç" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Menengiç</h3><p class="font-body text-sm text-lacun-dim mt-2">Güneydoğu'nun eşsiz menengiç meyvesi</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv d1"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/1695052/pexels-photo-1695052.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Dibek" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Dibek Kahvesi</h3><p class="font-body text-sm text-lacun-dim mt-2">7 baharatla Osmanlı kahvesi</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv d2"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/324028/pexels-photo-324028.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Americano" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Americano</h3><p class="font-body text-sm text-lacun-dim mt-2">Espresso üzerine sıcak su, hafif</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+        <div class="m-card rv d3"><div class="aspect-[4/3] overflow-hidden"><img src="https://images.pexels.com/photos/894695/pexels-photo-894695.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Macchiato" class="m-img w-full h-full object-cover" loading="lazy" decoding="async" width="400" height="300"></div><div class="p-5"><h3 class="font-display text-sm font-bold text-lacun-cream tracking-wider uppercase">Macchiato</h3><p class="font-body text-sm text-lacun-dim mt-2">Espresso üzerine bir tutam köpük</p><div class="font-display text-lg text-lacun-ember mt-3">-</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FRANCHISE ===== -->
+  <section id="franchise" class="relative py-28 lg:py-36 kilim-bg">
+    <div class="max-w-[1320px] mx-auto px-6 lg:px-11">
+      <div class="text-center mb-20 rv">
+        <p class="sec-label mb-4">Yatırım Fırsatı</p>
+        <h2 class="font-display text-3xl lg:text-5xl font-bold text-lacun-cream" style="font-size:clamp(1.9rem,4.8vw,3.4rem);">Franchise Ortaklığı</h2>
+        <p class="font-body text-lg text-lacun-muted mt-4 max-w-2xl mx-auto" style="line-height:1.8;">Kanıtlanmış iş modeli, güçlü marka desteği ve yüksek karlılık.</p>
+        <div class="ornament mt-6"><div class="diamond"></div></div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-20">
+        <div class="stat-card p-6 lg:p-8 text-center rv"><div class="font-display text-3xl lg:text-4xl font-bold text-lacun-ember">-</div><div class="font-body text-sm text-lacun-dim mt-2">Aktif Şube</div></div>
+        <div class="stat-card p-6 lg:p-8 text-center rv d1"><div class="font-display text-3xl lg:text-4xl font-bold text-lacun-ember">-</div><div class="font-body text-sm text-lacun-dim mt-2">Şehir</div></div>
+        <div class="stat-card p-6 lg:p-8 text-center rv d2"><div class="font-display text-3xl lg:text-4xl font-bold text-lacun-ember">-</div><div class="font-body text-sm text-lacun-dim mt-2">Başarı Oranı</div></div>
+        <div class="stat-card p-6 lg:p-8 text-center rv d3"><div class="font-display text-3xl lg:text-4xl font-bold text-lacun-ember">-</div><div class="font-body text-sm text-lacun-dim mt-2">Ort. Geri Dönüş</div></div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12 mb-20">
+        <div class="rv">
+          <h3 class="font-display text-2xl font-bold text-lacun-cream mb-8">Neden LACUN?</h3>
+          <div class="space-y-4">
+            <div class="f-card p-5 flex gap-4"><div class="font-display text-xl text-lacun-ember/50 shrink-0 w-8">01</div><div><div class="font-display text-xs font-bold text-lacun-cream tracking-wider uppercase">Kanıtlanmış İş Modeli</div><div class="font-body text-sm text-lacun-dim mt-1">Yılların tecrübesiyle optimize edilmiş operasyon sistemi.</div></div></div>
+            <div class="f-card p-5 flex gap-4"><div class="font-display text-xl text-lacun-ember/50 shrink-0 w-8">02</div><div><div class="font-display text-xs font-bold text-lacun-cream tracking-wider uppercase">Kapsamlı Eğitim</div><div class="font-body text-sm text-lacun-dim mt-1">4 hafta: mutfak, barista, müşteri deneyimi, maliyet yönetimi.</div></div></div>
+            <div class="f-card p-5 flex gap-4"><div class="font-display text-xl text-lacun-ember/50 shrink-0 w-8">03</div><div><div class="font-display text-xs font-bold text-lacun-cream tracking-wider uppercase">Merkezi Tedarik & Pazarlama</div><div class="font-body text-sm text-lacun-dim mt-1">Merkezi tedarik, ulusal reklam, sosyal medya ve dijital destek.</div></div></div>
+            <div class="f-card p-5 flex gap-4"><div class="font-display text-xl text-lacun-ember/50 shrink-0 w-8">04</div><div><div class="font-display text-xs font-bold text-lacun-cream tracking-wider uppercase">Anahtar Teslim & Teknoloji</div><div class="font-body text-sm text-lacun-dim mt-1">Mimari tasarımdan POS ve online sipariş entegrasyonuna kadar.</div></div></div>
+            <div class="f-card p-5 flex gap-4"><div class="font-display text-xl text-lacun-ember/50 shrink-0 w-8">05</div><div><div class="font-display text-xs font-bold text-lacun-cream tracking-wider uppercase">Size Özel Danışman</div><div class="font-body text-sm text-lacun-dim mt-1">7/24 operasyonel destek, hukuki danışmanlık.</div></div></div>
+          </div>
+        </div>
+
+        <div class="rv d2">
+          <div class="rounded-2xl p-8 lg:p-10" style="background:linear-gradient(135deg,#1A1410,#120E08);border:1px solid rgba(200,80,45,.15);box-shadow:0 20px 50px rgba(200,80,45,.08);">
+            <h4 class="font-display text-xl font-bold text-lacun-cream tracking-wider mb-8">Yatırım Özeti</h4>
+            <div class="space-y-5">
+              <div class="pb-4" style="border-bottom:1px solid rgba(200,80,45,.1);"><div class="font-body text-xs text-lacun-dim uppercase tracking-widest">Toplam Yatırım</div><div class="font-display text-2xl font-bold text-lacun-ember mt-1">-</div></div>
+              <div class="pb-4" style="border-bottom:1px solid rgba(200,80,45,.1);"><div class="font-body text-xs text-lacun-dim uppercase tracking-widest">Franchise Bedeli</div><div class="font-display text-xl font-bold text-lacun-cream mt-1">-</div></div>
+              <div class="pb-4" style="border-bottom:1px solid rgba(200,80,45,.1);"><div class="font-body text-xs text-lacun-dim uppercase tracking-widest">Royalty Oranı</div><div class="font-display text-xl font-bold text-lacun-cream mt-1">-</div></div>
+              <div class="pb-4" style="border-bottom:1px solid rgba(200,80,45,.1);"><div class="font-body text-xs text-lacun-dim uppercase tracking-widest">Aylık Ortalama Ciro</div><div class="font-display text-2xl font-bold text-lacun-ember mt-1">-</div></div>
+              <div><div class="font-body text-xs text-lacun-dim uppercase tracking-widest">Net Kar Marjı</div><div class="font-display text-xl font-bold text-lacun-cream mt-1">-</div></div>
+            </div>
+            <a href="#iletisim" class="btn-fire w-full justify-center mt-10">Franchise Başvurusu Yap</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv">
+        <h3 class="font-display text-2xl font-bold text-lacun-cream text-center mb-10">Franchise Süreci</h3>
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="stat-card p-5 text-center"><div class="font-display text-sm text-lacun-ember">01</div><div class="font-display text-xs font-bold text-lacun-cream tracking-wider uppercase mt-2">Başvuru</div><div class="font-body text-xs text-lacun-dim mt-1">48 saat geri dönüş</div></div>
+          <div class="stat-card p-5 text-center"><div class="font-display text-sm text-lacun-ember">02</div><div class="font-display text-xs font-bold text-lacun-cream tracking-wider uppercase mt-2">Görüşme</div><div class="font-body text-xs text-lacun-dim mt-1">Yüz yüze detay</div></div>
+          <div class="stat-card p-5 text-center"><div class="font-display text-sm text-lacun-ember">03</div><div class="font-display text-xs font-bold text-lacun-cream tracking-wider uppercase mt-2">Lokasyon</div><div class="font-body text-xs text-lacun-dim mt-1">Uzman ekip analizi</div></div>
+          <div class="stat-card p-5 text-center"><div class="font-display text-sm text-lacun-ember">04</div><div class="font-display text-xs font-bold text-lacun-cream tracking-wider uppercase mt-2">Eğitim</div><div class="font-body text-xs text-lacun-dim mt-1">4 hafta program</div></div>
+          <div class="stat-card p-5 text-center col-span-2 lg:col-span-1"><div class="font-display text-sm text-lacun-ember">05</div><div class="font-display text-xs font-bold text-lacun-cream tracking-wider uppercase mt-2">Açılış</div><div class="font-body text-xs text-lacun-dim mt-1">Lansman desteği</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== İLETİŞİM ===== -->
+  <section id="iletisim" class="relative py-28 lg:py-36" style="background:#0A0704;">
+    <div class="max-w-[1320px] mx-auto px-6 lg:px-11">
+      <div class="text-center mb-20 rv">
+        <p class="sec-label mb-4">Bize Ulaşın</p>
+        <h2 class="font-display text-3xl lg:text-5xl font-bold text-lacun-cream" style="font-size:clamp(1.9rem,4.8vw,3.4rem);">İletişim</h2>
+        <div class="ornament mt-6"><div class="diamond"></div></div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-14">
+        <div class="rv">
+          <div class="rounded-2xl p-8 lg:p-10" style="background:#120E08;border:1px solid rgba(200,80,45,.1);">
+            <h3 class="font-display text-xl font-bold text-lacun-cream tracking-wider mb-2">Franchise Başvuru</h3>
+            <p class="font-body text-sm text-lacun-dim mb-8" style="font-style:italic;">Bilgilerinizi bırakın, ekibimiz sizinle iletişime geçsin.</p>
+            <form class="space-y-5" onsubmit="event.preventDefault();">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div><label class="font-display text-[9px] tracking-[3px] uppercase text-lacun-dim">Ad Soyad</label><input type="text" placeholder="Adınız Soyadınız" class="form-input mt-2"></div>
+                <div><label class="font-display text-[9px] tracking-[3px] uppercase text-lacun-dim">Telefon</label><input type="tel" placeholder="+90 (5XX) XXX XX XX" class="form-input mt-2"></div>
+              </div>
+              <div><label class="font-display text-[9px] tracking-[3px] uppercase text-lacun-dim">E-posta</label><input type="email" placeholder="email@ornek.com" class="form-input mt-2"></div>
+              <div><label class="font-display text-[9px] tracking-[3px] uppercase text-lacun-dim">İlgilendiğiniz Şehir</label><input type="text" placeholder="Örn: İstanbul, Ankara, İzmir" class="form-input mt-2"></div>
+              <div><label class="font-display text-[9px] tracking-[3px] uppercase text-lacun-dim">Mesajınız</label><textarea rows="4" placeholder="Franchise ile ilgili sorularınızı yazın..." class="form-input mt-2 resize-none"></textarea></div>
+              <button type="submit" class="btn-fire w-full justify-center">Başvuruyu Gönder</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="rv d2 space-y-8">
+          <div class="space-y-6">
+            <div class="flex gap-4 items-start"><div class="w-2 h-2 rounded-full bg-lacun-ember mt-2 shrink-0" style="box-shadow:0 0 8px rgba(200,80,45,.4);"></div><div><div class="font-display text-xs font-bold text-lacun-cream tracking-wider uppercase">Merkez Ofis</div><div class="font-body text-base text-lacun-muted mt-1">Kazımdirik, 296/1. Sk. No:16, 35100 Bornova/İzmir</div></div></div>
+            <div class="flex gap-4 items-start"><div class="w-2 h-2 rounded-full bg-lacun-ember mt-2 shrink-0" style="box-shadow:0 0 8px rgba(200,80,45,.4);"></div><div><div class="font-display text-xs font-bold text-lacun-cream tracking-wider uppercase">Telefon</div><a href="tel:+902120000000" class="font-body text-base text-lacun-muted mt-1 hover:text-lacun-ember transition-colors block">+90 (212) 000 00 00</a></div></div>
+            <div class="flex gap-4 items-start"><div class="w-2 h-2 rounded-full bg-lacun-ember mt-2 shrink-0" style="box-shadow:0 0 8px rgba(200,80,45,.4);"></div><div><div class="font-display text-xs font-bold text-lacun-cream tracking-wider uppercase">E-posta</div><a href="mailto:franchise@lacun.com.tr" class="font-body text-base text-lacun-muted mt-1 hover:text-lacun-ember transition-colors block">franchise@lacun.com.tr</a></div></div>
+            <div class="flex gap-4 items-start"><div class="w-2 h-2 rounded-full bg-lacun-ember mt-2 shrink-0" style="box-shadow:0 0 8px rgba(200,80,45,.4);"></div><div><div class="font-display text-xs font-bold text-lacun-cream tracking-wider uppercase">Çalışma Saatleri</div><div class="font-body text-base text-lacun-muted mt-1">Pazartesi — Cuma: 09:00 — 18:00</div></div></div>
+          </div>
+          <div>
+            <div class="font-display text-[9px] tracking-[3px] uppercase text-lacun-dim mb-4">Sosyal Medya</div>
+            <div class="flex gap-3">
+              <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300 hover:bg-lacun-ember/10" style="border:1px solid rgba(200,80,45,.15);"><svg class="w-4 h-4 text-lacun-dim" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+              <a href="#" aria-label="X" class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300 hover:bg-lacun-ember/10" style="border:1px solid rgba(200,80,45,.15);"><svg class="w-4 h-4 text-lacun-dim" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></a>
+              <a href="#" aria-label="TikTok" class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300 hover:bg-lacun-ember/10" style="border:1px solid rgba(200,80,45,.15);"><svg class="w-4 h-4 text-lacun-dim" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.49a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46A6.27 6.27 0 0015.85 15V8.36a8.16 8.16 0 004.74 1.52v-3.4a4.85 4.85 0 01-1-.19z"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="background:#080502;border-top:1px solid rgba(200,80,45,.1);" class="py-14">
+    <div class="max-w-[1320px] mx-auto px-6 lg:px-11">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div><div class="font-display text-xl font-bold text-lacun-cream tracking-[4px] mb-3" style="text-shadow:0 0 20px rgba(200,80,45,.15);">LACUN</div><p class="font-body text-sm text-lacun-dim leading-relaxed">Geleneksel Türk lahmacununu modern kahve kültürüyle harmanlayan gastronomi markası.</p></div>
+        <div><h4 class="font-display text-[9px] tracking-[3px] uppercase text-lacun-muted mb-4">Hızlı Erişim</h4><ul class="space-y-2"><li><a href="#anasayfa" class="font-body text-sm text-lacun-dim hover:text-lacun-ember transition-colors">Ana Sayfa</a></li><li><a href="#hakkimizda" class="font-body text-sm text-lacun-dim hover:text-lacun-ember transition-colors">Hakkımızda</a></li><li><a href="#menu" class="font-body text-sm text-lacun-dim hover:text-lacun-ember transition-colors">Menü</a></li><li><a href="#franchise" class="font-body text-sm text-lacun-dim hover:text-lacun-ember transition-colors">Franchise</a></li><li><a href="#iletisim" class="font-body text-sm text-lacun-dim hover:text-lacun-ember transition-colors">İletişim</a></li></ul></div>
+        <div><h4 class="font-display text-[9px] tracking-[3px] uppercase text-lacun-muted mb-4">Franchise</h4><ul class="space-y-2"><li><a href="#franchise" class="font-body text-sm text-lacun-dim hover:text-lacun-ember transition-colors">Başvuru</a></li><li><a href="#franchise" class="font-body text-sm text-lacun-dim hover:text-lacun-ember transition-colors">Yatırım Detayları</a></li><li><a href="#franchise" class="font-body text-sm text-lacun-dim hover:text-lacun-ember transition-colors">Süreç Bilgisi</a></li></ul></div>
+        <div><h4 class="font-display text-[9px] tracking-[3px] uppercase text-lacun-muted mb-4">Yasal</h4><ul class="space-y-2"><li><a href="#" class="font-body text-sm text-lacun-dim hover:text-lacun-ember transition-colors">Gizlilik Politikası</a></li><li><a href="#" class="font-body text-sm text-lacun-dim hover:text-lacun-ember transition-colors">Kullanım Koşulları</a></li><li><a href="#" class="font-body text-sm text-lacun-dim hover:text-lacun-ember transition-colors">KVKK Aydınlatma</a></li></ul></div>
+      </div>
+      <div style="border-top:1px solid rgba(200,80,45,.08);" class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <p class="font-body text-xs text-lacun-dim/50">&copy; 2025 LACUN. Tüm hakları saklıdır.</p>
+        <p class="font-body text-xs text-lacun-dim/50">Lahmacun & Kahve</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // -- EMBER CANVAS (pauses when off-screen) --
+    const canvas=document.getElementById('heroCanvas'),ctx=canvas.getContext('2d');
+    let canvasRunning=true,rafId=null;
+    function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+    resize();window.addEventListener('resize',resize);
+    const embers=[];
+    for(let i=0;i<30;i++){embers.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+.5,vx:(Math.random()-.5)*.3,vy:-Math.random()*.8-.2,life:Math.random()*200+100,maxLife:300,alpha:Math.random()*.6+.2})}
+    function drawEmbers(){if(!canvasRunning)return;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      const g=ctx.createRadialGradient(canvas.width/2,canvas.height*.9,0,canvas.width/2,canvas.height*.9,canvas.height*.6);
+      g.addColorStop(0,'rgba(200,80,45,.06)');g.addColorStop(1,'transparent');
+      ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);
+      embers.forEach(e=>{
+        e.x+=e.vx+Math.sin(Date.now()*.001+e.life)*.2;e.y+=e.vy;e.life--;
+        if(e.life<=0||e.y<-10){e.x=Math.random()*canvas.width;e.y=canvas.height+10;e.life=e.maxLife}
+        const a=e.alpha*(e.life/e.maxLife);
+        ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,Math.PI*2);
+        ctx.fillStyle=`rgba(200,80,45,${a})`;ctx.shadowBlur=e.r*4;ctx.shadowColor='rgba(200,80,45,.3)';ctx.fill();ctx.shadowBlur=0;
+      });
+      rafId=requestAnimationFrame(drawEmbers);
+    }
+    // Pause canvas when hero not visible
+    const heroObs=new IntersectionObserver(([e])=>{canvasRunning=e.isIntersecting;if(canvasRunning&&!rafId)drawEmbers();},{threshold:0});
+    heroObs.observe(document.getElementById('anasayfa'));
+    drawEmbers();
+
+    // -- NAVBAR --
+    const navbar=document.getElementById('navbar');
+    window.addEventListener('scroll',()=>{
+      if(window.scrollY>80){navbar.style.background='rgba(12,8,4,.92)';navbar.style.backdropFilter='blur(16px)';navbar.style.padding='14px 0';navbar.style.borderBottom='1px solid rgba(200,80,45,.1)'}
+      else{navbar.style.background='transparent';navbar.style.backdropFilter='none';navbar.style.padding='22px 0';navbar.style.borderBottom='none'}
+    });
+
+    // -- MOBILE MENU --
+    const mt=document.getElementById('mobileToggle'),mm=document.getElementById('mobileMenu'),b1=document.getElementById('bar1'),b2=document.getElementById('bar2'),b3=document.getElementById('bar3');
+    let mo=false;
+    mt.addEventListener('click',()=>{
+      mo=!mo;
+      if(mo){mm.classList.remove('closed');mm.classList.add('open');b1.style.transform='rotate(45deg) translate(4px,4px)';b2.style.opacity='0';b3.style.transform='rotate(-45deg) translate(4px,-4px)';document.body.style.overflow='hidden'}
+      else{mm.classList.remove('open');mm.classList.add('closed');b1.style.transform='';b2.style.opacity='';b3.style.transform='';document.body.style.overflow=''}
+    });
+    document.querySelectorAll('.mobile-link').forEach(l=>l.addEventListener('click',()=>{mo=false;mm.classList.remove('open');mm.classList.add('closed');b1.style.transform='';b2.style.opacity='';b3.style.transform='';document.body.style.overflow=''}));
+
+    // -- TABS --
+    function switchTab(t){
+      document.getElementById('menu-lahmacun').classList.toggle('hidden',t!=='lahmacun');
+      document.getElementById('menu-kahve').classList.toggle('hidden',t!=='kahve');
+      document.getElementById('tab-lahmacun').classList.toggle('active-tab',t==='lahmacun');
+      document.getElementById('tab-kahve').classList.toggle('active-tab',t==='kahve');
+    }
+
+    // -- REVEAL --
+    const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in')})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+    // -- ACTIVE NAV --
+    const secs=document.querySelectorAll('section[id]'),nls=document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll',()=>{let c='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id});nls.forEach(l=>{l.classList.remove('active');if(l.getAttribute('href')==='#'+c)l.classList.add('active')})});
+  </script>
+
+</body>
+</html>
